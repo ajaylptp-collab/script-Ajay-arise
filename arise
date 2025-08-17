@@ -1,0 +1,42 @@
+-- Arise Crossover GUI Script (Auto Quest Version)
+-- Dibuat custom untuk kamu
+
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/xHeptc/Kavo-UI-Library/main/source.lua"))()
+local Window = Library.CreateLib("Arise Crossover Hub", "DarkTheme")
+
+-- Tab utama
+local Tab = Window:NewTab("Main")
+local Section = Tab:NewSection("Quest")
+
+-- Auto Quest toggle
+Section:NewToggle("Auto Quest", "Selesaikan quest otomatis", function(state)
+    _G.AutoQuest = state
+    while _G.AutoQuest do
+        task.wait(2) 
+        -- contoh event quest (silakan sesuaikan nama remote di game asli)
+        pcall(function()
+            game:GetService("ReplicatedStorage").Events.Quest:FireServer("CompleteQuest")
+        end)
+    end
+end)
+
+-- Auto Farm (contoh tambahan)
+Section:NewToggle("Auto Farm", "Auto farming monster", function(state)
+    _G.AutoFarm = state
+    while _G.AutoFarm do
+        task.wait(1)
+        pcall(function()
+            for _, mob in pairs(workspace.Mobs:GetChildren()) do
+                if mob:FindFirstChild("HumanoidRootPart") then
+                    game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = mob.HumanoidRootPart.CFrame * CFrame.new(0,0,3)
+                    mob.Humanoid.Health = 0
+                end
+            end
+        end)
+    end
+end)
+
+-- Info
+local Info = Window:NewTab("Info")
+local Section2 = Info:NewSection("Credits")
+Section2:NewLabel("Script by ChatGPT Custom")
